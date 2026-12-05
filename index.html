@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Level Physics Simulations</title>
+<link rel="stylesheet" href="core/styles.css">
+<style>
+  .home { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { display: block; text-decoration: none; color: inherit; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .card h2 { font-size: 1.05rem; margin: 0 0 .3rem; color: var(--accent); }
+  .card p { margin: .3rem 0; }
+  .tag { display: inline-block; font-size: .8rem; background: #eef5ff; color: var(--accent);
+    border-radius: 999px; padding: .1rem .6rem; margin-right: .3rem; }
+</style>
+</head>
+<body>
+<header class="site"><h1>A Level Physics Simulations</h1></header>
+<main class="home">
+  <p>Interactive simulations for Cambridge International A Level Physics (9702, 2025–2027 syllabus),
+    focusing on topics other simulation sites don’t cover. Each one asks you to
+    <strong>predict</strong>, then <strong>observe</strong>, then <strong>explain</strong>.</p>
+  <div class="cards">
+    <a class="card panel" href="sims/charged-particles/">
+      <h2>Charged particles in electric and magnetic fields</h2>
+      <p>Parabolic deflection between plates, circular motion in a magnetic field, and the velocity selector.</p>
+      <p><span class="tag">Topic 18</span><span class="tag">Topic 20</span></p>
+    </a>
+  </div>
+  <p class="note" style="margin-top:2rem">Not affiliated with or endorsed by Cambridge International.</p>
+</main>
+</body>
+</html>
