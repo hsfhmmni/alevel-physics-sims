@@ -58,4 +58,8 @@ fieldset.toggle legend { font-size: 0.92rem; margin-bottom: 0.3rem; padding: 0; 
 .readout { font-variant-numeric: tabular-nums; font-size: 0.92rem; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; }
 .readout dt { color: var(--muted); }
 .readout dd { margin: 0; font-weight: 600; }
-.note { color: var(--muted); font-size: 0.85rem; }
+.mode-title { font-size: 1.05rem; margin: 0.8rem 0 0.5rem; }
+.ctl.check { display: block; font-size: 0.92rem; }
+.ctl.check input { width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+[hidden] { display: none !important; }
+.note {color: var(--muted); font-size: 0.85rem; }

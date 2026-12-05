@@ -43,7 +43,22 @@ export function createPEO(parent, c, controls) {
     reveal.type = 'button';
     const ans = el('p', 'peo-answer', e, content.explain.answer);
     ans.hidden = true;
-    reveal.addEventListener('click', () => { ans.hidden = false; reveal.hidden = true; });
+    // After the student has watched and explained: say whether the prediction was right,
+    // and name the misconception (if the content provides one).
+    const verdict = el('p', 'peo-feedback', e);
+    verdict.hidden = true;
+    let chosen = null;
+    reveal.addEventListener('click', () => {
+      ans.hidden = false; reveal.hidden = true;
+      const right = content.predict.options.find((x) => x.correct);
+      if (chosen && right) {
+        verdict.textContent = chosen.correct
+          ? 'Your prediction was correct.'
+          : `Your prediction was “${chosen.text}”. The correct answer is “${right.text}”.`;
+        if (content.misconception) verdict.textContent += ' ' + content.misconception;
+        verdict.hidden = false;
+      }
+    });
 
     content.predict.options.forEach((opt) => {
       const b = el('button', 'btn peo-option', opts, opt.text);
@@ -51,6 +66,7 @@ export function createPEO(parent, c, controls) {
       b.addEventListener('click', () => {
         opts.querySelectorAll('button').forEach((x) => { x.disabled = true; });
         b.classList.add('chosen');
+        chosen = opt;
         // Feedback on the prediction is held back until after observing,
         // so the simulation (not a text box) is what corrects the misconception.
         fb.textContent = `You predicted: “${opt.text}”. Now press Play and see if you were right.`;

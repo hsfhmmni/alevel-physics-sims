@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charged particles in electric and magnetic fields</title>
+<link rel="stylesheet" href="../../core/styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="../../">← All simulations</a>
+  <h1>Charged particles in electric and magnetic fields</h1>
+</header>
+<main class="layout">
+  <div>
+    <div class="panel" id="mode"></div>
+    <h2 id="mode-title" class="mode-title"></h2>
+    <canvas class="stage" id="stage" aria-label="Simulation of a charged particle moving through the fields"></canvas>
+    <p class="note" id="timescale"></p>
+    <div id="transport"></div>
+    <div class="panel"><canvas class="graph" id="graph" aria-label="Graph of speed against time"></canvas></div>
+    <div class="panel" style="margin-top:1rem">
+      <h3 style="margin:0 0 .4rem">Measurements</h3>
+      <dl class="readout" id="readout"></dl>
+    </div>
+  </div>
+  <aside>
+    <div class="panel" id="peo"></div>
+    <div class="panel" id="controls" style="margin-top:1rem">
+      <div id="custom" hidden></div>
+    </div>
+    <p class="note">Simplifications: gravity ignored; speeds well below the speed of light;
+      fields uniform inside the shaded region and zero outside (no edge effects).
+      Starting values are chosen so the path fits on screen.</p>
+  </aside>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
