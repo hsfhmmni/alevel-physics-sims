@@ -5,12 +5,13 @@ let uid = 0;
 
 /**
  * @param {HTMLElement} parent
- * @param {object} o {label, options: [{value, text}], value, onChange}
+ * @param {object} o {label, options: [{value, text}], value, onChange, variant?}
  */
 export function createToggle(parent, o) {
   const name = `toggle-${++uid}`;
   const wrap = document.createElement('fieldset');
-  wrap.className = 'ctl toggle';
+  // variant 'seg' = segmented switch (label kept for screen readers only)
+  wrap.className = `ctl toggle${o.variant ? ' ' + o.variant : ''}`;
   const legend = document.createElement('legend');
   legend.textContent = o.label;
   wrap.appendChild(legend);

@@ -4,32 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Level Physics Simulations</title>
+<meta name="description" content="Interactive simulations for Cambridge International A Level Physics (9702), built around Predict, Observe, Explain.">
+<meta name="theme-color" content="#13161a">
+<link rel="preload" href="core/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="core/styles.css">
-<style>
-  .home { max-width: 900px; margin: 0 auto; padding: 1rem; }
-  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .card { display: block; text-decoration: none; color: inherit; }
-  .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  .card h2 { font-size: 1.05rem; margin: 0 0 .3rem; color: var(--accent); }
-  .card p { margin: .3rem 0; }
-  .tag { display: inline-block; font-size: .8rem; background: #eef5ff; color: var(--accent);
-    border-radius: 999px; padding: .1rem .6rem; margin-right: .3rem; }
-</style>
 </head>
 <body>
-<header class="site"><h1>A Level Physics Simulations</h1></header>
-<main class="home">
-  <p>Interactive simulations for Cambridge International A Level Physics (9702, 2025–2027 syllabus),
-    focusing on topics other simulation sites don’t cover. Each one asks you to
-    <strong>predict</strong>, then <strong>observe</strong>, then <strong>explain</strong>.</p>
-  <div class="cards">
-    <a class="card panel" href="sims/charged-particles/">
-      <h2>Charged particles in electric and magnetic fields</h2>
-      <p>Parabolic deflection between plates, circular motion in a magnetic field, and the velocity selector.</p>
-      <p><span class="tag">Topic 18</span><span class="tag">Topic 20</span></p>
+<a class="skip-link" href="#sims">Skip to simulations</a>
+<header class="site"><span class="brand">A Level Physics Simulations</span></header>
+<main class="wrap">
+  <p class="eyebrow">Cambridge International A Level Physics · 9702 · 2025–2027</p>
+  <h1 class="page-title">Simulations for the topics other sites skip</h1>
+  <p class="home-intro">Each simulation asks you to predict what will happen, watch it happen, then explain
+    why — and checks its physics against the textbook formulas.</p>
+
+  <div class="cards" id="sims" tabindex="-1">
+    <a class="sim-card" href="sims/charged-particles/">
+      <!-- static preview: proton curving in a magnetic field (into the screen) -->
+      <svg class="thumb" viewBox="0 0 320 180" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M16 0H0V16" fill="none" stroke="#13181e"/>
+          </pattern>
+          <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="context-stroke"/>
+          </marker>
+        </defs>
+        <rect width="320" height="180" fill="#07090b"/>
+        <rect width="320" height="180" fill="url(#grid)"/>
+        <rect x="80" width="240" height="180" fill="rgba(61,220,151,.055)"/>
+        <g stroke="#3ddc97" stroke-width="1.3" opacity=".4">
+          <path d="M100 20l6 6m0-6l-6 6M136 20l6 6m0-6l-6 6M172 20l6 6m0-6l-6 6M208 20l6 6m0-6l-6 6M244 20l6 6m0-6l-6 6M280 20l6 6m0-6l-6 6
+                   M100 152l6 6m0-6l-6 6M136 152l6 6m0-6l-6 6M172 152l6 6m0-6l-6 6M208 152l6 6m0-6l-6 6M244 152l6 6m0-6l-6 6M280 152l6 6m0-6l-6 6
+                   M208 86l6 6m0-6l-6 6M244 86l6 6m0-6l-6 6M280 86l6 6m0-6l-6 6"/>
+        </g>
+        <path d="M10 140H80A50 50 0 0 0 80 40" fill="none" stroke="#8a919c" stroke-width="2"/>
+        <line x1="130" y1="90" x2="130" y2="58" stroke="#eef0f2" stroke-width="2.5" marker-end="url(#tip)"/>
+        <line x1="130" y1="90" x2="100" y2="90" stroke="#3ddc97" stroke-width="2.5" marker-end="url(#tip)"/>
+        <circle cx="130" cy="90" r="6" fill="#ff6b5a"/>
+      </svg>
+      <div class="body">
+        <h2>Charged particles in electric and magnetic fields</h2>
+        <p>Deflection between charged plates, circular motion in a magnetic field, and the velocity selector.</p>
+        <span class="tag">Topic 18</span><span class="tag">Topic 20</span>
+      </div>
     </a>
   </div>
-  <p class="note" style="margin-top:2rem">Not affiliated with or endorsed by Cambridge International.</p>
 </main>
+<footer class="site">Not affiliated with or endorsed by Cambridge International. Fonts: IBM Plex (SIL Open Font License).</footer>
 </body>
 </html>

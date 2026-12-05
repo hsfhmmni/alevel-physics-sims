@@ -3,36 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charged particles in electric and magnetic fields</title>
+<title>Charged Particles in Electric and Magnetic Fields · A Level Physics Simulations</title>
+<meta name="description" content="Interactive simulation for A Level Physics (9702 topics 18 and 20): deflection between charged plates, circular motion in a magnetic field, and the velocity selector.">
+<meta name="theme-color" content="#13161a">
+<link rel="preload" href="../../core/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../core/styles.css">
 </head>
 <body>
+<a class="skip-link" href="#stage">Skip to simulation</a>
 <header class="site">
   <a href="../../">← All simulations</a>
-  <h1>Charged particles in electric and magnetic fields</h1>
+  <span class="brand">A Level Physics Simulations</span>
 </header>
-<main class="layout">
-  <div>
-    <div class="panel" id="mode"></div>
-    <h2 id="mode-title" class="mode-title"></h2>
-    <canvas class="stage" id="stage" aria-label="Simulation of a charged particle moving through the fields"></canvas>
-    <p class="note" id="timescale"></p>
-    <div id="transport"></div>
-    <div class="panel"><canvas class="graph" id="graph" aria-label="Graph of speed against time"></canvas></div>
-    <div class="panel" style="margin-top:1rem">
-      <h3 style="margin:0 0 .4rem">Measurements</h3>
-      <dl class="readout" id="readout"></dl>
+
+<main class="wrap">
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Topics 18 &amp; 20 · 9702</p>
+      <h1 class="page-title">Charged particles in fields</h1>
+    </div>
+    <div id="mode"></div>
+  </div>
+
+  <!-- On phones the two columns merge and blocks follow the o-* order:
+       canvas + Play → Predict → settings → measurements/graph. -->
+  <div class="layout">
+    <div class="col">
+      <section class="stage o-stage" aria-labelledby="mode-title">
+        <h2 id="mode-title" class="sr-only"></h2>
+        <canvas class="stage-canvas" id="stage" tabindex="-1" role="img"
+          aria-label="Simulation of a charged particle moving through the fields"></canvas>
+        <ul class="legend" aria-label="Colour key">
+          <li><i style="background:var(--phys-v)"></i>velocity v</li>
+          <li data-show="E"><i style="background:var(--phys-E)"></i>electric field, force F<sub>E</sub></li>
+          <li data-show="B"><i style="background:var(--phys-B)"></i>magnetic field, force F<sub>B</sub></li>
+          <li><i style="background:var(--phys-path)"></i>path</li>
+          <li><i style="background:var(--phys-plus)"></i>positive</li>
+          <li><i style="background:var(--phys-minus)"></i>negative</li>
+        </ul>
+        <div class="stagebar">
+          <div id="transport"></div>
+          <p class="timescale" id="timescale"></p>
+        </div>
+        <p class="sr-only" id="live-status" aria-live="polite"></p>
+      </section>
+
+      <div class="below o-below">
+        <section class="card" aria-labelledby="readout-title">
+          <h2 id="readout-title">Measurements</h2>
+          <dl class="readout" id="readout"></dl>
+        </section>
+        <section class="card" aria-labelledby="graph-title">
+          <h2 id="graph-title">Speed against time</h2>
+          <canvas class="graph" id="graph" role="img" aria-label="Graph of speed against time"></canvas>
+        </section>
+      </div>
+    </div>
+
+    <div class="col">
+      <section class="card o-peo" id="peo" aria-label="Predict, observe, explain"></section>
+      <section class="card o-controls" id="controls" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <div id="custom" hidden></div>
+      </section>
+      <p class="note o-notes">Simplifications: gravity ignored; speeds well below the speed of light;
+        fields uniform inside the shaded region and zero outside (no edge effects).
+        Starting values are chosen so the path fits on screen. Grid squares are 5 mm.</p>
     </div>
   </div>
-  <aside>
-    <div class="panel" id="peo"></div>
-    <div class="panel" id="controls" style="margin-top:1rem">
-      <div id="custom" hidden></div>
-    </div>
-    <p class="note">Simplifications: gravity ignored; speeds well below the speed of light;
-      fields uniform inside the shaded region and zero outside (no edge effects).
-      Starting values are chosen so the path fits on screen.</p>
-  </aside>
 </main>
 <script type="module" src="main.js"></script>
 </body>

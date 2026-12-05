@@ -2,7 +2,7 @@
 // Values are SI. `log: true` makes the slider logarithmic, useful when a
 // quantity spans powers of ten (e.g. speed 1×10⁵ to 1×10⁷ m/s).
 
-import { formatSI } from './format.js';
+import { formatSIHtml } from './format.js';
 
 let uid = 0;
 
@@ -36,13 +36,13 @@ export function createSlider(parent, o) {
     set(v) {
       api.value = Math.min(o.max, Math.max(o.min, v));
       input.value = String(Math.round(toPos(api.value)));
-      out.textContent = formatSI(api.value, o.unit, o.sig ?? 3);
+      out.innerHTML = formatSIHtml(api.value, o.unit, o.sig ?? 3);
     },
     disable(b) { input.disabled = b; },
   };
   input.addEventListener('input', () => {
     api.value = fromPos(+input.value);
-    out.textContent = formatSI(api.value, o.unit, o.sig ?? 3);
+    out.innerHTML = formatSIHtml(api.value, o.unit, o.sig ?? 3);
     o.onChange?.(api.value);
   });
   api.set(o.value);

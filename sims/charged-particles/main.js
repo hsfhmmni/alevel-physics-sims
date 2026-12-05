@@ -12,7 +12,8 @@ import { createSlider } from '../../core/slider.js';
 import { createToggle } from '../../core/toggle.js';
 import { createControls } from '../../core/controls.js';
 import { createPEO } from '../../core/peo.js';
-import { formatSI } from '../../core/format.js';
+import { formatSI, formatSIHtml } from '../../core/format.js';
+import { whenFontsReady } from '../../core/theme.js';
 
 // ---------- geometry (metres) ----------
 const GEOM = {
@@ -124,8 +125,8 @@ const side = $('controls');
 const peo = createPEO($('peo'), CONTENT.E, controls);
 
 createToggle($('mode'), {
-  label: 'Field', value: set.mode,
-  options: [{ value: 'E', text: 'Electric' }, { value: 'B', text: 'Magnetic' }, { value: 'EB', text: 'Crossed (selector)' }],
+  label: 'Field', value: set.mode, variant: 'seg',
+  options: [{ value: 'E', text: 'Electric' }, { value: 'B', text: 'Magnetic' }, { value: 'EB', text: 'Velocity selector' }],
   onChange: setMode,
 });
 
@@ -150,7 +151,7 @@ createSlider(customBox, {
 });
 createToggle(customBox, {
   label: 'Charge q', value: 1,
-  options: [{ value: 1, text: '+1.6 × 10⁻¹⁹ C' }, { value: -1, text: '−1.6 × 10⁻¹⁹ C' }],
+  options: [{ value: 1, text: '+e (positive)' }, { value: -1, text: '−e (negative)' }],
   onChange: (s) => { set.customSign = s; reset(); },
 });
 side.appendChild(customBox);
@@ -182,7 +183,10 @@ balanceBtn.type = 'button';
 balanceBtn.className = 'btn';
 balanceBtn.textContent = 'Set E so that v = E/B';
 balanceBtn.addEventListener('click', () => { set.E = set.v * set.B; eSlider.set(set.E); reset(); });
-side.appendChild(balanceBtn);
+const balanceWrap = document.createElement('div');
+balanceWrap.className = 'ctl action';
+balanceWrap.appendChild(balanceBtn);
+side.appendChild(balanceWrap);
 
 for (const [key, text] of [['v', 'Show velocity arrow'], ['F', 'Show force arrows']]) {
   const lab = document.createElement('label');
@@ -215,7 +219,10 @@ function setMode(mode) {
   const showE = mode !== 'B', showB = mode !== 'E';
   for (const c2 of [eSlider, eDir]) c2.el.hidden = !showE;
   for (const c2 of [bSlider, bDir]) c2.el.hidden = !showB;
-  balanceBtn.hidden = mode !== 'EB';
+  balanceWrap.hidden = mode !== 'EB';
+  document.querySelectorAll('.legend [data-show]').forEach((li) => {
+    li.hidden = li.dataset.show === 'E' ? !showE : !showB;
+  });
   peo.setContent(c);
   reset();
 }
@@ -224,27 +231,27 @@ function setMode(mode) {
 function readouts() {
   const p = params();
   const rows = [
-    ['Time t', formatSI(state.t, 's')],
-    ['Speed v', formatSI(speed(state), 'm/s')],
-    ['Kinetic energy Eₖ', formatSI(kineticEnergy(state, p.m), 'J')],
-    ['Charge q', formatSI(p.q, 'C')],
-    ['Mass m', formatSI(p.m, 'kg')],
+    ['Time t', formatSIHtml(state.t, 's')],
+    ['Speed v', formatSIHtml(speed(state), 'm/s')],
+    ['Kinetic energy E<sub>k</sub>', formatSIHtml(kineticEnergy(state, p.m), 'J')],
+    ['Charge q', formatSIHtml(p.q, 'C')],
+    ['Mass m', formatSIHtml(p.m, 'kg')],
   ];
   const f = lorentz(state, p);
   if (set.mode !== 'B') {
-    rows.push(['Plate p.d. V = Ed', formatSI(set.E * GEOM.plateGap, 'V')]);
-    rows.push(['Electric force F_E', formatSI(Math.hypot(f.Fex, f.Fey), 'N')]);
-    rows.push(['Deflection at plate exit', exitDeflection === null ? '—' : formatSI(exitDeflection, 'm')]);
+    rows.push(['Plate p.d. V = Ed', formatSIHtml(set.E * GEOM.plateGap, 'V')]);
+    rows.push(['Electric force F<sub>E</sub>', formatSIHtml(Math.hypot(f.Fex, f.Fey), 'N')]);
+    rows.push(['Deflection at plate exit', exitDeflection === null ? '—' : formatSIHtml(exitDeflection, 'm')]);
   }
   if (set.mode !== 'E') {
-    rows.push(['Magnetic force F_B', formatSI(Math.hypot(f.Fbx, f.Fby), 'N')]);
-    rows.push(['r = mv/(Bq)', formatSI(cyclotronRadius(p.m, set.v, p.q, set.B), 'm')]);
-    rows.push(['T = 2πm/(Bq)', formatSI(cyclotronPeriod(p.m, p.q, set.B), 's')]);
+    rows.push(['Magnetic force F<sub>B</sub>', formatSIHtml(Math.hypot(f.Fbx, f.Fby), 'N')]);
+    rows.push(['Radius r = mv/Bq', formatSIHtml(cyclotronRadius(p.m, set.v, p.q, set.B), 'm')]);
+    rows.push(['Period T = 2πm/Bq', formatSIHtml(cyclotronPeriod(p.m, p.q, set.B), 's')]);
   }
-  if (set.mode === 'EB') rows.push(['E/B', formatSI(selectorSpeed(set.E, set.B), 'm/s')]);
-  $('readout').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-  $('timescale').textContent =
-    `Slow motion: 1 s on screen = ${formatSI(stepper.timeScale, 's')} of real time. Path drawn to scale.`;
+  if (set.mode === 'EB') rows.push(['Selected speed E/B', formatSIHtml(selectorSpeed(set.E, set.B), 'm/s')]);
+  // Labels are fixed strings written in this file; values come from formatSIHtml (numbers only).
+  $('readout').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('timescale').textContent = `Slow motion · 1 s on screen = ${formatSI(stepper.timeScale, 's')}`;
 }
 
 function draw() {
@@ -253,9 +260,18 @@ function draw() {
   drawScene(view, {
     mode: set.mode, geom: GEOM, region: p.region, Ey: p.Ey, Bz: p.Bz,
     trail, state, forces: lorentz(state, p), q: p.q, show: set.show, status,
+    fieldText: [
+      ...(p.Ey ? [`E = ${formatSI(set.E, 'V/m')} ${set.Edir > 0 ? 'up' : 'down'}`] : []),
+      ...(p.Bz ? [`B = ${formatSI(set.B, 'T')} ${set.Bdir > 0 ? 'out of screen' : 'into screen'}`] : []),
+    ],
   });
   graph.draw();
   readouts();
+  // Screen readers can't see the canvas, so announce status changes in text.
+  const live = $('live-status');
+  const msg = status ? `${status}. Deflection and measurements are listed below.` : '';
+  if (live.textContent !== msg) live.textContent = msg;
 }
 
 setMode('E');
+whenFontsReady(draw);

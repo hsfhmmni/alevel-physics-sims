@@ -21,7 +21,7 @@ export const CONTENT = {
       ],
     },
     observe:
-      'Press Play. Watch the path shape and the force arrow F_E. Does the force change in size or ' +
+      'Press Play. Watch the path shape and the electric force arrow (amber). Does the force change in size or ' +
       'direction? Then switch to a proton and compare.',
     explain: {
       question:
@@ -54,7 +54,7 @@ export const CONTENT = {
       ],
     },
     observe:
-      'Press Play. Watch the speed–time graph and the angle between the v and F_B arrows. ' +
+      'Press Play. Watch the speed–time graph and the angle between the velocity arrow and the magnetic force arrow (green). ' +
       'Then double B (or halve it) and play again: what changes, and what does not?',
     explain: {
       question:

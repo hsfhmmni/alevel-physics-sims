@@ -2,6 +2,7 @@
 // Values are given in SI; `unitScale` converts for display (e.g. 1e-6 → "×10⁶ m/s").
 
 import { formatSI } from './format.js';
+import { cssVar, font, whenFontsReady } from './theme.js';
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -25,7 +26,8 @@ export function createGraph(canvas, o) {
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    const L = 64, R = 12, T = 12, B = 36;
+    const L = 72, R = 12, T = 14, B = 38;
+    const line = cssVar('--line-strong'), muted = cssVar('--muted');
     const pw = W - L - R, ph = H - T - B;
     let xMax = pts.length ? pts.at(-1)[0] : 1;
     if (!(xMax > 0)) xMax = 1;
@@ -36,21 +38,23 @@ export function createGraph(canvas, o) {
     const X = (x) => L + (x / xMax) * pw;
     const Y = (y) => T + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
-    ctx.strokeStyle = '#888'; ctx.lineWidth = 1;
+    ctx.strokeStyle = line; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, T + ph); ctx.lineTo(L + pw, T + ph); ctx.stroke();
 
-    ctx.fillStyle = '#444'; ctx.font = '12px system-ui, sans-serif';
+    ctx.fillStyle = muted; ctx.font = font(400, 11, 'mono');
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillText(formatSI(yMax, o.yUnit, 2), L - 4, T + 6);
     ctx.fillText(formatSI(yMin, o.yUnit, 2), L - 4, T + ph);
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText(`${o.xLabel} / ${o.xUnit}`, L + pw / 2, T + ph + 18);
+    ctx.font = font(400, 12);
+    ctx.fillText(`${o.xLabel} / ${o.xUnit}`, L + pw / 2, T + ph + 20);
+    ctx.font = font(400, 11, 'mono');
     ctx.fillText(formatSI(xMax, o.xUnit, 2), L + pw - 20, T + ph + 4);
     ctx.save(); ctx.translate(12, T + ph / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillText(o.yLabel, 0, -6); ctx.restore();
+    ctx.font = font(400, 12); ctx.fillText(o.yLabel, 0, -6); ctx.restore();
 
     if (pts.length < 2) return;
-    ctx.strokeStyle = o.color ?? '#1565c0'; ctx.lineWidth = 2;
+    ctx.strokeStyle = o.color ?? cssVar('--ink'); ctx.lineWidth = 2; ctx.lineJoin = 'round';
     ctx.beginPath();
     pts.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
     ctx.stroke();
@@ -58,6 +62,7 @@ export function createGraph(canvas, o) {
 
   new ResizeObserver(fit).observe(canvas);
   fit();
+  whenFontsReady(draw);
   return {
     add(x, y) { pts.push([x, y]); if (pts.length > 4000) pts = pts.filter((_, i) => i % 2 === 0); },
     clear() { pts = []; draw(); },
