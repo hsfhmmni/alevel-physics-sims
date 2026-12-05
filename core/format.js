@@ -29,3 +29,20 @@ function superscript(n) {
   const map = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   return String(n).split('').map((c) => map[c]).join('');
 }
+
+const SUP = { '⁻': '−', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+
+/**
+ * Same value as formatSI, as HTML for readouts: the exponent in <sup> (so it uses the
+ * page font, which has no superscript digits), a true minus sign, and the unit in <small>.
+ * e.g. 3e6, 'm/s' → '3 × 10<sup>6</sup><small>m/s</small>'. Output contains only digits,
+ * signs and the unit string, so it is safe to put into innerHTML.
+ */
+export function formatSIHtml(value, unit, sig = 3) {
+  const text = formatSI(value, unit, sig);
+  const cut = text.lastIndexOf(' ');
+  let num = text.slice(0, cut);
+  const u = text.slice(cut + 1);
+  num = num.replace(/^-/, '−').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `<sup>${[...m].map((c) => SUP[c]).join('')}</sup>`);
+  return `${num}<small>${u}</small>`;
+}

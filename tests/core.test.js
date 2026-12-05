@@ -37,3 +37,10 @@ test('formatSI: prefixes and scientific notation', () => {
   assert.equal(formatSI(-1.6e-19, 'C'), '-1.6 × 10⁻¹⁹ C');
   assert.equal(formatSI(0, 'T'), '0 T');
 });
+
+test('formatSIHtml: exponent in <sup>, true minus sign, unit in <small>', async () => {
+  const { formatSIHtml } = await import('../core/format.js');
+  assert.equal(formatSIHtml(3e6, 'm/s'), '3 × 10<sup>6</sup><small>m/s</small>');
+  assert.equal(formatSIHtml(-1.6e-19, 'C'), '−1.6 × 10<sup>−19</sup><small>C</small>');
+  assert.equal(formatSIHtml(0.0021, 'T'), '2.1<small>mT</small>');
+});
