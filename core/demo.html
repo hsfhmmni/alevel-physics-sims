@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core components demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><h1>Core components demo (for developers, not students)</h1></header>
+<main class="layout">
+  <div>
+    <canvas class="stage" id="stage"></canvas>
+    <div id="transport"></div>
+    <div class="panel"><canvas class="graph" id="graph"></canvas></div>
+  </div>
+  <aside class="panel" id="side"></aside>
+</main>
+<script type="module">
+// A dummy "physics": a dot going round a circle at angular speed ω.
+// Only here to exercise every /core/ component together.
+import { createStepper, createLoop } from './loop.js';
+import { createView } from './view.js';
+import { drawArrow } from './arrow.js';
+import { createGraph } from './graph.js';
+import { createSlider } from './slider.js';
+import { createToggle } from './toggle.js';
+import { createControls } from './controls.js';
+import { createPEO } from './peo.js';
+
+let t = 0, R = 0.02, dir = 1;
+const side = document.getElementById('side');
+const view = createView(document.getElementById('stage'), { xMin: -0.05, xMax: 0.05, yMin: -0.03, yMax: 0.03 }, () => draw());
+const graph = createGraph(document.getElementById('graph'), { xLabel: 't', xUnit: 's', yLabel: 'speed', yUnit: 'm/s' });
+
+const stepper = createStepper({ dt: 1e-3, timeScale: 1, step: (dt) => {
+  t += dt; graph.add(t, R * 2 * Math.PI);
+} });
+const loop = createLoop({ stepper, draw });
+const controls = createControls(document.getElementById('transport'), loop, () => { t = 0; graph.clear(); draw(); });
+createPEO(side, {
+  predict: { question: 'Demo: what will the dot do?', options: [{ text: 'Go round' }, { text: 'Stop' }] },
+  observe: 'Watch the arrows.',
+  explain: { question: 'Why?', answer: 'Because it is a demo.' },
+}, controls);
+createSlider(side, { label: 'Radius', unit: 'm', min: 0.005, max: 0.025, value: R, onChange: (v) => { R = v; draw(); } });
+createSlider(side, { label: 'Log slider', unit: 'm/s', min: 1e5, max: 1e7, value: 1e6, log: true });
+createToggle(side, { label: 'Direction', value: 1, options: [{ value: 1, text: 'Anticlockwise' }, { value: -1, text: 'Clockwise' }], onChange: (v) => { dir = v; } });
+
+function draw() {
+  const { ctx } = view;
+  view.clear();
+  const a = dir * 2 * Math.PI * t;
+  const [cx, cy] = view.toPx(0, 0);
+  ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.arc(cx, cy, view.lenPx(R), 0, 2 * Math.PI); ctx.stroke();
+  const [px, py] = view.toPx(R * Math.cos(a), R * Math.sin(a));
+  ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.arc(px, py, 7, 0, 2 * Math.PI); ctx.fill();
+  drawArrow(ctx, px, py, -dir * Math.sin(a), dir * Math.cos(a), 50, { color: '#1565c0', label: 'v' });
+  drawArrow(ctx, px, py, -Math.cos(a), -Math.sin(a), 40, { color: '#2e7d32', label: 'F' });
+  graph.draw();
+}
+draw();
+</script>
+</body>
+</html>
