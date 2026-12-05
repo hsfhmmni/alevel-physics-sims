@@ -1,0 +1,6 @@
+{
+  "name": "alevel-physics-sims",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
